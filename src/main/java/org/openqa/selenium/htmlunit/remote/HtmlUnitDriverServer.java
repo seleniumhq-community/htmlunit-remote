@@ -19,6 +19,7 @@ package org.openqa.selenium.htmlunit.remote;
 
 import static java.net.HttpURLConnection.HTTP_NO_CONTENT;
 import static java.util.stream.Collectors.toList;
+import static org.openqa.selenium.json.Json.JSON_UTF_8;
 import static org.openqa.selenium.remote.http.Contents.asJson;
 import static org.openqa.selenium.remote.http.Contents.fromJson;
 import static org.openqa.selenium.remote.http.Route.delete;
@@ -1631,7 +1632,9 @@ public class HtmlUnitDriverServer extends NettyServer {
     private static HttpResponse successWithData(final Object data) {
         Map<String, Object> content = new HashMap<>();
         content.put("value", data);
-        return new HttpResponse().setContent(asJson(content));
+        return new HttpResponse()
+                .setHeader("Content-Type", JSON_UTF_8)
+                .setContent(asJson(content));
     }
     
     /**
